@@ -1,0 +1,9 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+APP=/opt/linux-automation-toolkit
+LOG=/var/log/devops-toolkit
+
+# min hour day month weekday user command
+*/5 *  * * *  root  bash $APP/scripts/health_check.sh >> $LOG/health-$(date +\%F).log 2>&1
+0   1  * * *  root  bash $APP/scripts/backup.sh >> $LOG/backup-$(date +\%F).log 2>&1
+30  1  * * *  root  DRY_RUN=false bash $APP/scripts/log_cleanup.sh >> $LOG/cleanup-$(date +\%F).log 2>&1
